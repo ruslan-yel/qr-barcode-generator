@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR &amp; Barcode Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>QR &amp; Barcode Generator</h1>
+
+    <section class="field">
+      <p class="field-label">
+        <label for="codes-text" class="inline-label">Enter codes (one per line)</label>
+        or <label for="csv-file" class="csv-upload-label">upload</label> a CSV
+      </p>
+      <textarea id="codes-text" rows="6" placeholder="Code_01&#10;Code_02&#10;Code_03"></textarea>
+      <input type="file" id="csv-file" accept=".csv" class="visually-hidden" />
+      <span id="csv-filename" class="filename"></span>
+    </section>
+
+    <p id="code-count" class="code-count">0 codes detected</p>
+
+    <section class="field checkboxes">
+      <label class="checkbox-label">
+        <span class="checkbox-control">
+          <input type="checkbox" id="gen-qr" checked />
+          <span class="checkbox-box"></span>
+        </span>
+        QR codes
+      </label>
+      <label class="checkbox-label">
+        <span class="checkbox-control">
+          <input type="checkbox" id="gen-barcode" />
+          <span class="checkbox-box"></span>
+        </span>
+        Barcodes
+      </label>
+      <button type="button" id="manual-size-toggle" class="manual-size-toggle">Manual size</button>
+    </section>
+
+    <section id="manual-size-panel" class="field manual-size-panel">
+      <div class="size-row" id="qr-size-row">
+        <span class="size-type">QR code</span>
+        <label class="size-field">W×H <input type="number" id="qr-size" min="1" step="0.1" placeholder="auto" /> mm</label>
+      </div>
+      <div class="size-row" id="barcode-size-row">
+        <span class="size-type">Barcode</span>
+        <label class="size-field">W <input type="number" id="barcode-width" min="1" step="0.1" placeholder="auto" /> mm</label>
+        <label class="size-field">H <input type="number" id="barcode-height" min="1" step="0.1" placeholder="auto" /> mm</label>
+      </div>
+    </section>
+
+    <section class="field toggle-row">
+      <span class="toggle-text">No background</span>
+      <label class="switch">
+        <input type="checkbox" id="bg-toggle" />
+        <span class="slider"></span>
+      </label>
+      <span class="toggle-text">White background</span>
+    </section>
+
+    <button id="generate-btn">Generate</button>
+    <p id="status" class="status"></p>
+  </main>
+
+  <script src="lib/pdf-lib.min.js"></script>
+  <script src="lib/jszip.min.js"></script>
+  <script src="lib/papaparse.min.js"></script>
+  <script src="lib/qrcode-generator.js"></script>
+  <script src="js/code128.js"></script>
+  <script src="js/qr.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
